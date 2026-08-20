@@ -1,0 +1,27 @@
+{
+  "name": "karigar-kart",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Handmade Maker Marketplace & Verification Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:gateway": "npm run dev --workspace=apps/gateway",
+    "build:web": "npm run build --workspace=apps/web",
+    "build:gateway": "npm run build --workspace=apps/gateway",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "docker exec -i karigar-postgres psql -U postgres -d karigar_kart < packages/database/schema.sql",
+    "services:up": "docker-compose up -d",
+    "services:down": "docker-compose down",
+    "contracts:test": "npm run test --workspace=packages/contracts",
+    "contracts:compile": "npm run compile --workspace=packages/contracts"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
